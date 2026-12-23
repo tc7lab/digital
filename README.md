@@ -1,54 +1,30 @@
-# TC7 Studio
+# TC7 Digital
 
-Premium multilingual website for **TC7 Studio**, an independent web studio for design, development, domain/DNS setup, SEO and ongoing support.
+Multilingual website for **TC7 Digital**, an independent digital studio for web design, clean web development, domain/DNS setup, technical SEO, and ongoing support.
 
-## Current design direction
+Live GitHub Pages URL: https://tc7lab.github.io/digital/
 
-The homepage was rebuilt as a product-led studio experience inspired by the clarity and pacing of high-end SaaS sites, while remaining an original TC7 implementation.
+## Highlights
 
-- large claim-first hero with a live development showcase
-- interactive four-layer web system: structure, interface, performance and search
-- premium alternating dark / warm-light visual system
-- strong typography, asymmetric layouts and restrained micro-animation
-- service architecture instead of generic agency cards
-- compact Kimi.Studio reference rather than a large case study
-- clear five-step process and focused contact section
-- DE / VI / EN language switching with rewritten natural Vietnamese copy
-- responsive layouts, keyboard focus states and reduced-motion support
-- no external font dependency
-
-## Brand assets
-
-- Original uploaded logo / favicon: `assets/brand/tc7-logo.svg`
-- Transparent website mark: `assets/brand/tc7-mark-transparent.svg`
-- Social preview artwork: `assets/brand/og-tc7.svg`
-
-The transparent mark is used on the website itself so the logo reads as a symbol rather than a square tile. The original uploaded file remains the favicon.
-
-## Contact
-
-The public homepage keeps personal details discreet. Phone, WhatsApp and email are available as contact actions; the full operator details remain on the legal pages.
-
-Current contact:
-- Phone / WhatsApp: 0173 9117103
-- Email: cuong8993@gmail.com
+- Unified cosmic dark mode design system in a single stylesheet (`styles.css`), zero external font requests (100% DSGVO-aligned)
+- Approved Orbit SVG brand identity (`assets/brand/tc7-mark-transparent.svg`, `assets/brand/tc7-logo.svg`, `assets/brand/og-tc7.png`)
+- Interactive 3D glass IDE and live preview showcase in the hero (`index.html`, `styles.css`, `app.js` tabs)
+- Interactive WAI-ARIA four-layer web system (Structure, Interface, Performance, Search)
+- Continuous left-to-right project showcase featuring real work (`Kimi.Studio` as client project, `TradingChill` as independent product)
+- Multilingual support for German (`de`, default), Vietnamese (`vi`), and English (`en`) via `?lang=` URL parameter and `localStorage`
+- Full `prefers-reduced-motion` support and interactive ambient light toggle
+- Relative asset paths throughout so the exact same static files deploy cleanly on **GitHub Pages** (`/digital/`) and **Cloudflare Pages / Workers** (`/`)
 
 ## Architecture
 
-- `index.html` — semantic page structure and SEO metadata
-- `styles.css` — complete responsive design system
-- `app.js` — language switching, mobile navigation, interactive system tabs, scroll reveals and contact form
-- `impressum.html` / `datenschutz.html` — legal pages
-- `wrangler.jsonc` — Cloudflare Workers Static Assets deployment
-
-## Still pending after the final domain is connected
-
-- set final canonical URL
-- convert hreflang and Open Graph URLs to absolute production URLs
-- optionally export the social preview as PNG for maximum platform compatibility
-- replace Gmail with a TC7 business email when available
-- replace the mailto enquiry with a server-side form if desired
+- `index.html` — Semantic page structure, SEO metadata, Open Graph & Schema.org JSON-LD
+- `styles.css` — Consolidated responsive dark cosmic design system
+- `app.js` — Multilingual switching, interactive IDE tabs, scroll-spy, WAI-ARIA tabs, lightfield canvas, copy-email action, and `mailto:` contact form
+- `impressum.html` / `datenschutz.html` / `legal.css` — Legal pages
+- `wrangler.jsonc` — Cloudflare Workers Static Assets configuration
+- `.nojekyll` — Disables Jekyll processing on GitHub Pages
 
 ## Deployment
 
-Cloudflare Workers Static Assets deploys the repository root directly. No build step is required.
+- **GitHub Pages**: Automatically publishes the `main` branch root to `https://tc7lab.github.io/digital/`.
+- **Cloudflare Workers / Pages**: Deploy directly via `npx wrangler deploy` or connect the repository in Cloudflare Pages (no build step required).
