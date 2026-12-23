@@ -1,56 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   version="1.1"
-   id="svg1"
-   width="377.952"
-   height="377.952"
-   viewBox="0 0 377.952 377.952"
-   sodipodi:docname="upload_pwviglllm25quxx54lskbmg66t.pdf"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs1" />
-  <sodipodi:namedview
-     id="namedview1"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1">
-    <inkscape:page
-       x="0"
-       y="0"
-       inkscape:label="1"
-       id="page1"
-       width="377.952"
-       height="377.952"
-       margin="0"
-       bleed="0" />
-  </sodipodi:namedview>
-  <g
-     id="g1"
-     inkscape:groupmode="layer"
-     inkscape:label="1">
-    <path
-       id="path1"
-       d="M 0,0 V 283.4681 H 283.4681 V 0 Z"
-       style="fill:#081426;fill-opacity:1;fill-rule:nonzero;stroke:none"
-       transform="matrix(1.3333333,0,0,-1.3333333,0,377.952)" />
-    <path
-       id="path2"
-       d="m 0,184.25424 v 42.52024 L 283.4681,283.4681 232.44374,40.81946 189.92352,32.31532 240.94788,232.44374 70.867,198.42766 V 8.50412 L 28.3468,0 v 189.92352 z"
-       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
-       transform="matrix(1.3333333,0,0,-1.3333333,0,377.952)" />
-    <path
-       id="path3"
-       d="m 106.30052,15.59082 v 147.40332 l 94.96199,18.99231 -11.6223,-44.78801 -40.81947,-8.22038 V 66.61517 l 24.09496,4.8189 -11.339,-44.78801 z"
-       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
-       transform="matrix(1.3333333,0,0,-1.3333333,0,377.952)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-labelledby="tc7LogoTitle">
+  <title id="tc7LogoTitle">TC7 Digital</title>
+  <defs>
+    <radialGradient id="bgGlow" cx="72%" cy="22%" r="78%">
+      <stop offset="0%" stop-color="#172c5c"/>
+      <stop offset="55%" stop-color="#081229"/>
+      <stop offset="100%" stop-color="#030816"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bgGlow)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#60A5FA" stroke-opacity=".28" stroke-width="1.2"/>
+  <g transform="translate(5.5 5.5) scale(0.828125)">
+    <path d="M 57 39 A 26 26 0 1 1 48 12" fill="none" stroke="#F1F5F9" stroke-width="4.4" stroke-linecap="butt"/>
+    <circle cx="57" cy="24" r="3.2" fill="#818CF8"/>
+    <path d="M 14 23 H 25 V 27 H 21 V 41 H 18 V 27 H 14 Z" fill="#F1F5F9"/>
+    <path d="M 37 23 H 29 L 27 25 V 39 L 29 41 H 37 V 37 H 31 V 27 H 37 Z" fill="#F1F5F9"/>
+    <path d="M 39 23 H 50 V 26 L 44 41 H 40 L 45 27 H 39 Z" fill="#60A5FA"/>
   </g>
 </svg>
