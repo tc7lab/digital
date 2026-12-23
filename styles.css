@@ -4,6 +4,12 @@
    relative asset paths for GitHub Pages & Cloudflare compatibility.
    ========================================================================== */
 
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 28deg;
+  inherits: false;
+}
+
 :root {
   --bg-void: #020817;
   --bg-deep: #040b1b;
@@ -833,29 +839,36 @@ html[lang="vi"] .hero h1 {
   position: relative;
   z-index: 2;
   min-width: 0;
-  perspective: 1400px;
+  padding: 16px 8px 22px 14px;
+  perspective: 1100px;
+  perspective-origin: 54% 48%;
   isolation: isolate;
 }
 
 .showcase-halo {
   position: absolute;
-  inset: -14% -10% -14%;
+  inset: -16% -12% -16%;
   z-index: -1;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(
-    ellipse at 56% 52%,
-    rgba(45, 126, 255, 0.34),
+    ellipse at 54% 52%,
+    rgba(45, 126, 255, 0.3),
     rgba(124, 58, 237, 0.14) 44%,
     transparent 70%
   );
-  filter: blur(42px);
+  filter: blur(44px);
   animation: haloPulse 18s ease-in-out infinite alternate;
 }
 
 @keyframes haloPulse {
-  from { transform: translate3d(-2%, 2%, 0) scale(0.97); opacity: 0.72; }
-  to { transform: translate3d(2%, -2%, 0) scale(1.04); opacity: 0.95; }
+  from { transform: translate3d(-2%, 2%, 0) scale(0.97); opacity: 0.7; }
+  to { transform: translate3d(2%, -2%, 0) scale(1.04); opacity: 0.92; }
+}
+
+@keyframes ideEdgeOrbit {
+  from { --edge-angle: 28deg; }
+  to { --edge-angle: 388deg; }
 }
 
 .ide-frame {
@@ -865,55 +878,116 @@ html[lang="vi"] .hero h1 {
   width: 100%;
   aspect-ratio: 1.44;
   min-height: 410px;
-  border-radius: 20px;
-  overflow: hidden;
-  background: linear-gradient(145deg, #0b1936 0%, #050d21 48%, #040917 100%);
-  border: 1px solid rgba(112, 186, 255, 0.55);
-  transform: rotateY(calc(-9deg + var(--tilt-y))) rotateX(calc(2.5deg + var(--tilt-x))) rotateZ(-1.4deg);
-  transform-origin: 50% 52%;
+  padding: 5px;
+  border-radius: 22px;
+  overflow: visible;
+  background: linear-gradient(150deg, #0e1d3d 0%, #050c1e 48%, #040917 100%);
+  transform:
+    rotateY(calc(-16.5deg + var(--tilt-y)))
+    rotateX(calc(6.5deg + var(--tilt-x)))
+    rotateZ(-2.2deg);
+  transform-origin: 52% 52%;
+  transform-style: preserve-3d;
   box-shadow:
-    inset 0 1px 0 rgba(215, 240, 255, 0.45),
-    inset -1px -1px 0 rgba(167, 139, 250, 0.35),
-    0 0 0 1px rgba(15, 36, 78, 0.65),
-    0 32px 84px rgba(0, 4, 22, 0.78),
-    0 0 38px rgba(56, 152, 255, 0.28),
-    10px 8px 34px rgba(139, 92, 246, 0.18);
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+    -2px 3px 0 0 rgba(7, 15, 34, 0.98),
+    -4px 6px 0 0 rgba(56, 114, 212, 0.24),
+    inset 0 1px 0 rgba(215, 240, 255, 0.24),
+    0 34px 86px rgba(0, 4, 22, 0.84),
+    0 0 36px rgba(56, 152, 255, 0.22),
+    12px 10px 38px rgba(139, 92, 246, 0.16);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
   will-change: transform;
 }
 
-.ide-frame::after {
-  content: "";
+/* Soft blurred halo that travels strictly along the outer perimeter of the tablet */
+.ide-edge-glow {
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  border-radius: 26px;
+  padding: 6px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    rgba(56, 189, 248, 0.22) 10deg,
+    rgba(125, 211, 252, 0.95) 26deg,
+    rgba(255, 255, 255, 0.95) 34deg,
+    rgba(56, 189, 248, 0.85) 48deg,
+    rgba(59, 130, 246, 0.35) 68deg,
+    transparent 94deg,
+    transparent 176deg,
+    rgba(129, 140, 248, 0.25) 192deg,
+    rgba(168, 85, 247, 0.92) 212deg,
+    rgba(233, 213, 255, 0.9) 222deg,
+    rgba(139, 92, 246, 0.78) 236deg,
+    rgba(79, 70, 229, 0.25) 258deg,
+    transparent 286deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: blur(11px);
+  opacity: 0.9;
+  animation: ideEdgeOrbit 8.5s linear infinite;
+}
+
+/* Razor-crisp luminous rim running cleanly around the tablet border */
+.ide-edge-rim {
   position: absolute;
   inset: 0;
+  z-index: 4;
   border-radius: inherit;
+  padding: 1.75px;
   pointer-events: none;
-  z-index: 8;
-  background: linear-gradient(
-    122deg,
-    rgba(196, 232, 255, 0.11) 0%,
-    transparent 26%,
-    transparent 70%,
-    rgba(139, 92, 246, 0.1) 100%
-  );
+  background:
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(120, 178, 255, 0.24) 0deg,
+      rgba(56, 189, 248, 0.45) 12deg,
+      #7dd3fc 26deg,
+      #ffffff 34deg,
+      #38bdf8 46deg,
+      #3b82f6 64deg,
+      rgba(120, 178, 255, 0.24) 90deg,
+      rgba(120, 178, 255, 0.22) 178deg,
+      rgba(129, 140, 248, 0.42) 194deg,
+      #c084fc 212deg,
+      #f3e8ff 222deg,
+      #8b5cf6 236deg,
+      #4f46e5 256deg,
+      rgba(120, 178, 255, 0.24) 284deg,
+      rgba(120, 178, 255, 0.24) 360deg
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: ideEdgeOrbit 8.5s linear infinite;
 }
 
-.ide-specular {
-  position: absolute;
-  inset: -40% auto -40% -26%;
-  width: 24%;
-  z-index: 7;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(220, 238, 255, 0.085), transparent);
-  transform: rotate(22deg);
-  animation: ideSweep 12s ease-in-out infinite;
-}
-
-@keyframes ideSweep {
-  0%, 18% { left: -28%; opacity: 0; }
-  36% { opacity: 1; }
-  68% { opacity: 0.55; }
-  88%, 100% { left: 118%; opacity: 0; }
+/* Recessed high-contrast display surface (completely free of across-screen beams) */
+.ide-screen {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-radius: 17px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #07132b 0%, #040b1d 54%, #030816 100%);
+  box-shadow: inset 0 1px 0 rgba(196, 226, 255, 0.14);
 }
 
 .ide-bar {
@@ -971,7 +1045,7 @@ html[lang="vi"] .hero h1 {
 
 .ide-workspace {
   display: grid;
-  grid-template-columns: 18% 36% 46%;
+  grid-template-columns: 20.5% 35.5% 44%;
   flex: 1;
   min-height: 0;
 }
@@ -981,7 +1055,7 @@ html[lang="vi"] .hero h1 {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 12px 6px;
+  padding: 12px 5px;
   background: linear-gradient(165deg, rgba(11, 27, 61, 0.92), rgba(5, 14, 34, 0.96));
   border-right: 1px solid rgba(128, 172, 242, 0.16);
   min-width: 0;
@@ -2516,13 +2590,21 @@ body.ambient-off .contact-light {
 
 body.ambient-off .hero-light-canvas,
 body.ambient-off .hero-lighting,
-body.ambient-off .cursor-glow,
-body.ambient-off .ide-specular {
+body.ambient-off .cursor-glow {
   display: none;
 }
 
+body.ambient-off .ide-edge-rim,
+body.ambient-off .ide-edge-glow {
+  animation: none;
+}
+
+body.ambient-off .ide-edge-glow {
+  opacity: 0.35;
+}
+
 body.ambient-off .ide-frame {
-  transform: rotateY(-8deg) rotateX(2deg) rotateZ(-1.2deg);
+  transform: rotateY(-14deg) rotateX(5.5deg) rotateZ(-1.8deg);
   transition: none;
 }
 
@@ -2587,9 +2669,10 @@ body.ambient-off .ide-frame {
     max-width: 740px;
     width: 100%;
     margin-inline: auto;
+    padding: 12px 6px 18px;
   }
   .ide-frame {
-    transform: rotateY(-4deg) rotateX(1.5deg) rotateZ(-0.6deg);
+    transform: rotateY(-10deg) rotateX(4.5deg) rotateZ(-1.4deg);
     min-height: 390px;
   }
   .hero-services {
@@ -2717,11 +2800,22 @@ body.ambient-off .ide-frame {
     font-size: 14px;
     border-radius: 13px;
   }
+  .hero-showcase {
+    padding: 6px 2px 10px;
+    perspective: 960px;
+  }
   .ide-frame {
-    transform: none;
+    transform: rotateY(-5deg) rotateX(3deg) rotateZ(-0.6deg);
     aspect-ratio: auto;
     min-height: 310px;
-    border-radius: 16px;
+    padding: 3.5px;
+    border-radius: 17px;
+  }
+  .ide-edge-glow {
+    border-radius: 21px;
+  }
+  .ide-screen {
+    border-radius: 13.5px;
   }
   .ide-workspace {
     grid-template-columns: 44% 56%;
@@ -2939,12 +3033,18 @@ body.ambient-off .ide-frame {
     opacity: 1;
     transform: none;
   }
-  .cursor-glow,
-  .ide-specular {
+  .cursor-glow {
     display: none;
   }
+  .ide-edge-rim,
+  .ide-edge-glow {
+    animation: none !important;
+  }
+  .ide-edge-glow {
+    opacity: 0.45;
+  }
   .ide-frame {
-    transform: none;
+    transform: rotateY(-12deg) rotateX(4.5deg) rotateZ(-1.6deg);
   }
   .work-track {
     transform: none;
