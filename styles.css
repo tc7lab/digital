@@ -703,8 +703,8 @@ textarea:focus-visible {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  gap: clamp(32px, 3.8vw, 64px);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(20px, 2.4vw, 44px);
   align-items: center;
   min-height: 470px;
 }
@@ -718,7 +718,7 @@ textarea:focus-visible {
 /* Dominant Hero Headline (strictly 2 lines on desktop, largest heading across the site) */
 .hero h1 {
   margin: 0;
-  font-size: clamp(34px, 3.32vw, 58px);
+  font-size: clamp(33px, 3.24vw, 56px);
   font-weight: 740;
   line-height: 1.09;
   letter-spacing: -0.052em;
@@ -727,6 +727,7 @@ textarea:focus-visible {
 
 .hero h1 span {
   display: block;
+  width: max-content;
   white-space: nowrap;
   padding-right: 0.08em;
 }
@@ -745,12 +746,12 @@ textarea:focus-visible {
 }
 
 html[lang="en"] .hero h1 {
-  font-size: clamp(29px, 2.75vw, 47px);
+  font-size: clamp(27px, 2.52vw, 45px);
   line-height: 1.15;
 }
 
 html[lang="vi"] .hero h1 {
-  font-size: clamp(27px, 2.52vw, 44px);
+  font-size: clamp(26px, 2.44vw, 43px);
   line-height: 1.24;
 }
 
@@ -767,7 +768,7 @@ html[lang="vi"] .hero h1 {
 .hero-actions {
   margin-top: 32px;
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -776,10 +777,10 @@ html[lang="vi"] .hero h1 {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: clamp(10px, 1.25vw, 18px);
   min-height: 56px;
-  min-width: 224px;
-  padding: 0 24px;
+  min-width: clamp(188px, 15.2vw, 224px);
+  padding: 0 clamp(18px, 1.65vw, 24px);
   border-radius: 15px;
   font-size: 15px;
   font-weight: 600;
@@ -839,10 +840,17 @@ html[lang="vi"] .hero h1 {
   position: relative;
   z-index: 2;
   min-width: 0;
-  padding: 20px 10px 28px 18px;
-  perspective: 850px;
-  perspective-origin: 50% 50%;
+  padding: 18px 6px 26px 0;
+  container-type: inline-size;
   isolation: isolate;
+}
+
+.ide-stage {
+  position: relative;
+  width: 100%;
+  perspective: 1240px;
+  perspective: 185cqw;
+  perspective-origin: 46% 62.5%;
 }
 
 .showcase-halo {
@@ -872,30 +880,46 @@ html[lang="vi"] .hero h1 {
 }
 
 .ide-frame {
+  --base-rz: 5.6deg;
+  --base-rx: 8.9deg;
+  --base-ry: -25deg;
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
-  aspect-ratio: 1.44;
-  min-height: 400px;
-  padding: 5px;
+  aspect-ratio: 1.565;
+  min-height: 0;
+  padding: 4.5px;
   border-radius: 22px;
   overflow: visible;
-  background: linear-gradient(150deg, #0e1d3d 0%, #050c1e 48%, #040917 100%);
+  background: linear-gradient(148deg, #102145 0%, #060e22 48%, #040917 100%);
   transform:
-    rotateY(calc(-20deg + var(--tilt-y)))
-    rotateX(calc(13deg + var(--tilt-x)));
+    rotateZ(var(--base-rz))
+    rotateX(calc(var(--base-rx) + var(--tilt-x)))
+    rotateY(calc(var(--base-ry) + var(--tilt-y)));
   transform-origin: 50% 50%;
   transform-style: preserve-3d;
   box-shadow:
-    -3px 4px 0 0 rgba(7, 15, 34, 0.98),
-    -5px 8px 0 0 rgba(56, 128, 232, 0.28),
+    0 0 0 1px rgba(148, 200, 255, 0.16),
     inset 0 1px 0 rgba(215, 240, 255, 0.24),
-    0 38px 92px rgba(0, 4, 22, 0.86),
-    0 0 38px rgba(56, 152, 255, 0.24),
-    14px 12px 42px rgba(139, 92, 246, 0.18);
+    0 42px 96px rgba(0, 3, 18, 0.88),
+    -18px 28px 64px rgba(0, 5, 22, 0.7),
+    0 0 42px rgba(56, 152, 255, 0.22),
+    18px 14px 48px rgba(139, 92, 246, 0.19);
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
   will-change: transform;
+}
+
+/* True 3D physical chassis depth behind the front glass bezel */
+.ide-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(150deg, #14274c 0%, #071126 52%, #030816 100%);
+  border: 1px solid rgba(118, 174, 255, 0.22);
+  transform: translateZ(-5px);
+  pointer-events: none;
 }
 
 /* Soft blurred halo that travels strictly along the outer perimeter of the tablet */
@@ -933,7 +957,7 @@ html[lang="vi"] .hero h1 {
     linear-gradient(#000 0 0);
   mask-composite: exclude;
   filter: blur(11px);
-  opacity: 0.9;
+  opacity: 0.92;
   animation: ideEdgeOrbit 8.5s linear infinite;
 }
 
@@ -948,21 +972,27 @@ html[lang="vi"] .hero h1 {
   background:
     conic-gradient(
       from var(--edge-angle),
-      rgba(120, 178, 255, 0.24) 0deg,
+      transparent 0deg,
       rgba(56, 189, 248, 0.45) 12deg,
       #7dd3fc 26deg,
       #ffffff 34deg,
       #38bdf8 46deg,
       #3b82f6 64deg,
-      rgba(120, 178, 255, 0.24) 90deg,
-      rgba(120, 178, 255, 0.22) 178deg,
+      transparent 90deg,
+      transparent 178deg,
       rgba(129, 140, 248, 0.42) 194deg,
       #c084fc 212deg,
       #f3e8ff 222deg,
       #8b5cf6 236deg,
       #4f46e5 256deg,
-      rgba(120, 178, 255, 0.24) 284deg,
-      rgba(120, 178, 255, 0.24) 360deg
+      transparent 284deg,
+      transparent 360deg
+    ),
+    linear-gradient(
+      128deg,
+      rgba(125, 211, 252, 0.36) 0%,
+      rgba(148, 184, 255, 0.16) 48%,
+      rgba(168, 85, 247, 0.3) 100%
     );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -983,10 +1013,10 @@ html[lang="vi"] .hero h1 {
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  border-radius: 17px;
+  border-radius: 17.5px;
   overflow: hidden;
   background: linear-gradient(155deg, #07132b 0%, #040b1d 54%, #030816 100%);
-  box-shadow: inset 0 1px 0 rgba(196, 226, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(196, 226, 255, 0.16);
 }
 
 .ide-bar {
@@ -1452,7 +1482,7 @@ html[lang="vi"] .hero h1 {
 
 .section-title {
   margin: 0;
-  font-size: clamp(2rem, 3.35vw, 3.6rem);
+  font-size: clamp(26px, 2.65vw, 44px);
   font-weight: 640;
   line-height: 1.09;
   letter-spacing: -0.048em;
@@ -1465,6 +1495,22 @@ html[lang="vi"] .hero h1 {
   color: var(--ink-secondary);
   font-size: clamp(16px, 1.15vw, 18.5px);
   line-height: 1.64;
+}
+
+html[lang="en"] .section-title {
+  font-size: clamp(22px, 2.15vw, 36px);
+}
+
+html[lang="en"] .contact h2 {
+  font-size: clamp(23px, 2.22vw, 38px);
+}
+
+html[lang="vi"] .section-title {
+  font-size: clamp(21px, 2.08vw, 35px);
+}
+
+html[lang="vi"] .contact h2 {
+  font-size: clamp(22px, 2.15vw, 36px);
 }
 
 html[lang="vi"] .section-title,
@@ -2210,7 +2256,7 @@ html[lang="vi"] .project-caption h3 {
 .contact h2 {
   max-width: 980px;
   margin: 18px 0 clamp(42px, 5vw, 66px);
-  font-size: clamp(2.15rem, 3.6vw, 3.85rem);
+  font-size: clamp(27px, 2.75vw, 46px);
   font-weight: 650;
   line-height: 1.09;
   letter-spacing: -0.05em;
@@ -2466,7 +2512,8 @@ body.ambient-off .ide-edge-glow {
 }
 
 body.ambient-off .ide-frame {
-  transform: rotateY(-20deg) rotateX(13deg);
+  --tilt-x: 0deg !important;
+  --tilt-y: 0deg !important;
   transition: none;
 }
 
@@ -2482,20 +2529,17 @@ body.ambient-off .ide-frame {
     display: none;
   }
   .hero-layout {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    gap: 28px;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: 24px;
   }
   .hero h1 {
-    font-size: clamp(31px, 3.18vw, 48px);
+    font-size: clamp(29px, 3.0vw, 45px);
   }
   html[lang="en"] .hero h1 {
-    font-size: clamp(27px, 2.65vw, 40px);
+    font-size: clamp(24px, 2.42vw, 37px);
   }
   html[lang="vi"] .hero h1 {
-    font-size: clamp(25px, 2.45vw, 37px);
-  }
-  .ide-frame {
-    min-height: 360px;
+    font-size: clamp(23px, 2.34vw, 35px);
   }
 }
 
@@ -2532,11 +2576,16 @@ body.ambient-off .ide-frame {
     width: 100%;
     margin-inline: auto;
     padding: 14px 8px 22px;
-    perspective: 900px;
+  }
+  .ide-stage {
+    perspective: 1120px;
+    perspective: 190cqw;
+    perspective-origin: 48% 60%;
   }
   .ide-frame {
-    transform: rotateY(-13deg) rotateX(9deg);
-    min-height: 390px;
+    --base-rz: 3.4deg;
+    --base-rx: 5.8deg;
+    --base-ry: -15deg;
   }
   .hero-services {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2662,10 +2711,15 @@ body.ambient-off .ide-frame {
   }
   .hero-showcase {
     padding: 8px 4px 14px;
-    perspective: 820px;
+  }
+  .ide-stage {
+    perspective: 900px;
+    perspective-origin: 50% 56%;
   }
   .ide-frame {
-    transform: rotateY(-7deg) rotateX(6deg);
+    --base-rz: 1.6deg;
+    --base-rx: 3.2deg;
+    --base-ry: -7.5deg;
     aspect-ratio: auto;
     min-height: 310px;
     padding: 3.5px;
@@ -2894,7 +2948,8 @@ body.ambient-off .ide-frame {
     opacity: 0.45;
   }
   .ide-frame {
-    transform: rotateY(-18deg) rotateX(11deg);
+    --tilt-x: 0deg !important;
+    --tilt-y: 0deg !important;
   }
   .work-track {
     transform: none;

@@ -563,8 +563,8 @@
       const rect = heroShowcase.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      ideFrame.style.setProperty("--tilt-y", (nx * 3.4).toFixed(2) + "deg");
-      ideFrame.style.setProperty("--tilt-x", (-ny * 2.4).toFixed(2) + "deg");
+      ideFrame.style.setProperty("--tilt-y", (nx * 2.6).toFixed(2) + "deg");
+      ideFrame.style.setProperty("--tilt-x", (-ny * 1.8).toFixed(2) + "deg");
     }, { passive: true });
 
     heroShowcase.addEventListener("pointerleave", () => {
